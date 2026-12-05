@@ -59,10 +59,7 @@ async function gql(token, query, variables) {
     return last;
 }
 
-async function main(req) {
-    const blocked = guard(req, 'stratz', 30);
-    if (blocked) return blocked;
-    const query = req.nextUrl.searchParams;
+async function main(query) {
 
     const TOKEN = process.env.STRATZ_TOKEN;
     if (!TOKEN) return json({ error: 'STRATZ_TOKEN не настроен в Vercel Environment Variables (после добавления нужен Redeploy)' }, 500);
@@ -112,8 +109,12 @@ async function main(req) {
 
 // Любая неожиданная ошибка возвращается как понятный JSON, а не как «пустой» HTTP 500
 export async function GET(req) {
+    // проверку запроса делаем до try: обращение к заголовкам Next.js использует при сборке как служебный сигнал
+    const blocked = guard(req, 'stratz', 30);
+    if (blocked) return blocked;
+    const query = req.nextUrl.searchParams;
     try {
-        return await main(req);
+        return await main(query);
     } catch (err) {
         console.error('STRATZ handler crash:', (err && err.stack) || err);
         return json({ error: 'Ошибка функции: ' + String((err && err.message) || err).slice(0, 200) }, 500);
