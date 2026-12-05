@@ -4,6 +4,7 @@ import "./report.css";
 import Sprite from "@/components/sprite";
 import SiteHeader from "@/components/site-header";
 import AuthProvider from "@/components/auth-provider";
+import SiteFooter from "@/components/site-footer";
 
 // Next.js скачивает шрифты при сборке и раздаёт их с нашего же домена (CSP: font-src 'self')
 const unbounded = Unbounded({ variable: "--font-unbounded", subsets: ["latin", "cyrillic"] });
@@ -24,6 +25,7 @@ export default function RootLayout({ children }) {
         <AuthProvider>
           <SiteHeader />
           <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-10">{children}</main>
+          <SiteFooter />
         </AuthProvider>
       </body>
     </html>
