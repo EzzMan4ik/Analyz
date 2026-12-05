@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import GA from "@/lib/analyzer";
+import Metric from "@/components/metric";
 import { DOTA_API, heroById, heroImg, heroName, loadHeroes, setMyDotaAccount } from "@/lib/dota";
 import { fetchJsonSafe, resolveSteamInput } from "@/lib/steam";
 
@@ -9,15 +10,6 @@ const PERIODS = [[7, "7 дней"], [30, "30 дней"], [90, "90 дней"], [0
 const RANK_NAMES = ["", "Рекрут", "Страж", "Рыцарь", "Герой", "Легенда", "Властелин", "Божество", "Титан"];
 const PROJECT = ["start_time", "hero_id", "player_slot", "radiant_win", "duration", "kills", "deaths", "assists", "gold_per_min", "xp_per_min", "last_hits", "hero_damage"].map((f) => "project=" + f).join("&");
 
-function Metric({ label, value, sub, tone }) {
-  return (
-    <div className="rounded-xl border border-line bg-panel-2 p-4 text-center">
-      <p className="text-xs text-dim">{label}</p>
-      <p className="mt-1 font-display text-xl font-semibold">{value}</p>
-      {sub && <p className={`mt-1 text-xs ${tone === "good" ? "text-good" : tone === "bad" ? "text-bad" : "text-dim"}`}>{sub}</p>}
-    </div>
-  );
-}
 
 /** «Моя статистика» Dota 2 по открытому профилю (перенос fetchSteamStats). */
 export default function DotaStats() {

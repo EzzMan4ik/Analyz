@@ -2,21 +2,13 @@
 
 import { useMemo } from "react";
 import GA from "@/lib/analyzer";
+import Metric from "@/components/metric";
 import { heroById, heroName, ITEM_NAMES, matchPositions, mmss, POS_NAMES, PRO_BENCH } from "@/lib/dota";
 
 const Ico = ({ id, className = "w-5 h-5" }) => <svg className={className} aria-hidden="true"><use href={"#" + id} /></svg>;
 const block = "rounded-2xl border border-line bg-panel p-5 sm:p-6";
 const signed = (n) => (n > 0 ? "+" : "") + n;
 
-function Metric({ label, value, sub, tone }) {
-  return (
-    <div className="rounded-xl border border-line bg-panel-2 p-4 text-center">
-      <p className="text-xs text-dim">{label}</p>
-      <p className="mt-1 font-display text-xl font-semibold">{value}</p>
-      {sub && <p className={`mt-1 text-xs ${tone === "good" ? "text-good" : tone === "bad" ? "text-bad" : "text-dim"}`}>{sub}</p>}
-    </div>
-  );
-}
 
 /** Разбор одного игрока матча (перенос buildDotaAnalysis со старого сайта). */
 export default function MatchReport({ data, heroes, playerIndex, onPlayerChange, parsed }) {
