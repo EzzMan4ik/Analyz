@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+/* Неон: ультрафиолет + электрический синий на чёрном (те же цвета, что на текущем сайте) */
+@theme {
+  --color-void: #06050c;
+  --color-panel: #0e0c1a;
+  --color-panel-2: #15122a;
+  --color-line: #262043;
+  --color-uv: #8b5cf6;
+  --color-uv-soft: #c4b5fd;
+  --color-volt: #3d7bff;
+  --color-ink: #ece9f7;
+  --color-dim: #9c97b8;
+  --color-good: #2ecc71;
+  --color-bad: #ff3d81;
+  --font-display: var(--font-unbounded);
+  --font-sans: var(--font-manrope);
+}
+
+:root { color-scheme: dark; }
+
+body {
+  background:
+    radial-gradient(900px 520px at 88% -8%, rgb(139 92 246 / .22), transparent 62%),
+    radial-gradient(760px 460px at -8% 105%, rgb(61 123 255 / .16), transparent 60%),
+    var(--color-void);
+  background-attachment: fixed;
+  color: var(--color-ink);
+}
+
+/* единственный «яркий» приём: неоновая кромка у активного и наведённого */
+@utility neon-ring { box-shadow: 0 0 0 1px rgb(139 92 246 / .6), 0 0 16px rgb(139 92 246 / .35), 0 0 40px rgb(61 123 255 / .18); }
+
+:focus-visible { outline: 2px solid var(--color-uv); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
