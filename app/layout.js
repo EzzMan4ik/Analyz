@@ -1,5 +1,6 @@
 import { Unbounded, Manrope } from "next/font/google";
 import "./globals.css";
+import "./report.css";
 import Sprite from "@/components/sprite";
 import SiteHeader from "@/components/site-header";
 import AuthProvider from "@/components/auth-provider";

@@ -1,0 +1,59 @@
+/* Стили отчёта тренера: разметку отдаёт GA.renderReport из lib/analyzer.js (перенесено из legacy/index.html). */
+.ga-report { --gr-good: var(--color-good); --gr-bad: var(--color-bad); }
+.ga-report .ico { width: 1.15em; height: 1.15em; flex-shrink: 0; vertical-align: -0.2em; stroke: currentColor; fill: none; }
+.ga-report .result-block { background: var(--color-panel); border: 1px solid var(--color-line); border-radius: 16px; padding: 22px; margin-bottom: 20px; }
+.ga-report .result-block-title { display: flex; align-items: center; gap: 8px; color: var(--color-uv-soft); font-weight: 700; font-size: 1.05rem; margin-bottom: 14px; }
+.ga-report .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.ga-report .metric-card { background: var(--color-panel-2); border: 1px solid var(--color-line); border-radius: 12px; padding: 16px; text-align: center; }
+.ga-report .metric-label { color: var(--color-dim); font-size: 0.8rem; margin-bottom: 6px; }
+.ga-report .metric-value { color: var(--color-ink); font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; }
+.ga-report .metric-sub { color: var(--color-dim); font-size: 0.8rem; margin-top: 4px; }
+.ga-report .metric-sub.good { color: var(--gr-good); }
+.ga-report .metric-sub.bad { color: var(--gr-bad); }
+.ga-report .verdict-box { margin: 16px 0; padding: 16px 18px; border-radius: 14px; background: linear-gradient(135deg, rgb(61 123 255 / .08), rgb(124 58 237 / .12)); border: 1px solid rgb(139 92 246 / .35); }
+.ga-report .verdict-label { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 700; color: var(--color-volt); margin-bottom: 8px; }
+.ga-report .verdict-text { font-size: 1rem; line-height: 1.65; color: var(--color-ink); }
+.ga-report .analysis-section { margin-bottom: 20px; }
+.ga-report .analysis-section-title { display: flex; align-items: center; gap: 8px; font-size: 1rem; font-weight: 700; color: var(--color-uv-soft); margin-bottom: 12px; }
+.ga-report .problem-block { background: rgb(255 61 129 / .07); border: 1px solid rgb(255 61 129 / .35); border-radius: 14px; padding: 18px 20px; margin-bottom: 20px; }
+.ga-report .problem-title { color: var(--gr-bad); font-weight: 700; font-size: 1.05rem; margin-bottom: 8px; }
+.ga-report .problem-text { color: var(--color-ink); line-height: 1.7; }
+.ga-report .rec-exercise { margin-top: 8px; padding: 12px 16px; background: rgb(139 92 246 / .08); border-left: 3px solid var(--color-uv); border-radius: 0 8px 8px 0; color: var(--color-ink); font-size: 0.92rem; }
+.ga-report .rec-exercise strong { color: var(--color-uv-soft); }
+.ga-report .analysis-item { padding: 10px 14px; border-radius: 10px; margin-bottom: 8px; font-size: 0.93rem; line-height: 1.6; color: var(--color-ink); }
+.ga-report .analysis-item.positive { background: rgb(46 204 113 / .07); border-left: 3px solid var(--gr-good); }
+.ga-report .analysis-item.negative { background: rgb(255 61 129 / .07); border-left: 3px solid var(--gr-bad); }
+.ga-report .analysis-item.neutral { background: rgb(139 92 246 / .07); border-left: 3px solid var(--color-uv); }
+.ga-report .analysis-item strong { color: #fff; }
+.ga-report .analysis-text { color: var(--color-ink); line-height: 1.8; margin-top: 12px; }
+.ga-report .tl { display: flex; flex-direction: column; gap: 6px; }
+.ga-report .tl-row { display: flex; gap: 12px; align-items: baseline; padding: 8px 12px; border-radius: 8px; background: rgb(255 255 255 / .03); border-left: 3px solid rgb(148 163 184 / .5); font-size: 0.92rem; line-height: 1.5; }
+.ga-report .tl-row.good { border-left-color: var(--gr-good); }
+.ga-report .tl-row.bad { border-left-color: var(--gr-bad); }
+.ga-report .tl-time { flex: 0 0 auto; min-width: 48px; white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 700; color: var(--color-volt); }
+.ga-report .tl-text { color: var(--color-ink); }
+.ga-report .recommendation-item { display: flex; align-items: start; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--color-line); }
+.ga-report .recommendation-item:last-child { border-bottom: none; }
+.ga-report .recommendation-item .marker { color: var(--color-volt); font-weight: 700; }
+.ga-report .steam-hint { color: var(--color-dim); font-size: 0.85rem; }
+
+/* Блоки нового тренерского движка (coach engine v2) */
+.ga-report .coach-impact { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin: 4px 0 18px; padding: 14px 16px; border-radius: 14px; background: rgb(139 92 246 / .07); border: 1px solid rgb(139 92 246 / .22); }
+.ga-report .coach-impact-head { font-weight: 700; font-size: 1.05rem; color: var(--color-ink); flex: 1 1 220px; }
+.ga-report .coach-impact-note { flex: 1 1 100%; color: var(--color-dim); font-size: 0.85rem; line-height: 1.5; }
+.ga-report .coach-chip { padding: 4px 10px; border-radius: 999px; font-size: 0.85rem; font-variant-numeric: tabular-nums; background: rgb(148 163 184 / .12); color: var(--color-ink); white-space: nowrap; }
+.ga-report .coach-chip.good { background: rgb(46 204 113 / .14); color: var(--gr-good); }
+.ga-report .coach-chip.bad { background: rgb(255 61 129 / .14); color: var(--gr-bad); }
+.ga-report .coach-why { margin-top: 10px; color: var(--color-dim); font-size: 0.9rem; line-height: 1.6; font-style: italic; }
+.ga-report .coach-ev { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.ga-report .coach-ev li { font-size: 0.88rem; line-height: 1.5; color: var(--color-dim); padding: 4px 10px; border-left: 2px solid rgb(255 61 129 / .45); background: rgb(255 255 255 / .02); border-radius: 0 6px 6px 0; font-variant-numeric: tabular-nums; }
+.ga-report .coach-ev-sum { cursor: pointer; color: var(--color-uv-soft); font-size: 0.88rem; margin-top: 8px; }
+.ga-report .coach-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.ga-report .coach-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; font-variant-numeric: tabular-nums; min-width: 420px; }
+.ga-report .coach-table th { text-align: left; color: var(--color-dim); font-weight: 600; font-size: 0.8rem; padding: 8px 10px; border-bottom: 1px solid var(--color-line); }
+.ga-report .coach-table td { padding: 8px 10px; border-bottom: 1px solid var(--color-line); color: var(--color-ink); }
+.ga-report .coach-table td.good { color: var(--gr-good); }
+.ga-report .coach-table td.bad { color: var(--gr-bad); }
+.ga-report .coach-table-note { color: var(--color-dim); font-size: 0.85rem; margin-top: 8px; line-height: 1.5; }
+.ga-report .coach-goal { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; color: var(--color-ink); line-height: 1.55; }
+.ga-report .coach-goal .marker { color: var(--gr-good); font-weight: 700; }

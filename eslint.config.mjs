@@ -6,6 +6,7 @@ const eslintConfig = defineConfig([
   // Override default ignores of eslint-config-next.
   globalIgnores([
     "legacy/**",
+    "lib/analyzer.js", // сгенерирован из legacy/ (scripts/sync-legacy.mjs)
     // Default ignores of eslint-config-next:
     ".next/**",
     "out/**",

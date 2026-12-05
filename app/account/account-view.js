@@ -6,7 +6,8 @@ import Link from "next/link";
 import { useAuth } from "@/components/auth-provider";
 import LimitMeter from "@/components/limit-meter";
 import ProgressChart from "./progress-chart";
-import { getUsage, loadAnalyses, isCs, isDota, planOf, timeAgo } from "@/lib/usage";
+import HistoryList from "@/components/history-list";
+import { getUsage, loadAnalyses, isCs, isDota, planOf } from "@/lib/usage";
 
 const ACHIEVEMENTS = [
   { icon: "i-pad", name: "Первый анализ", desc: "Проведён 1 анализ", ok: (t) => t.total >= 1 },
@@ -94,25 +95,7 @@ export default function AccountView() {
 
       <section aria-labelledby="hist-h">
         <h2 id="hist-h" className="font-semibold mb-3">История анализов</h2>
-        {!analyses ? <p className="text-dim">Загрузка…</p> : list.length === 0 ? (
-          <p className="rounded-xl border border-line bg-panel px-4 py-6 text-center text-dim">
-            Здесь появятся ваши разборы. <Link href="/dota" className="text-uv-soft underline underline-offset-4">Разберите первый матч</Link>.
-          </p>
-        ) : (
-          <ul className="space-y-2">
-            {list.map((a) => (
-              <li key={a.id || a.created_at} className="flex items-center gap-4 rounded-xl border border-line bg-panel px-4 py-3">
-                <span className="text-volt"><Icon id={isDota(a) ? "i-swords" : "i-crosshair"} /></span>
-                <span className="min-w-0 flex-1">
-                  <span className="block font-semibold truncate">{a.result_summary || (isDota(a) ? "GPM: " + a.gpm : "K/D: " + (parseFloat(a.kd) || 0).toFixed(2))}</span>
-                  {a.match_id && <span className="block text-xs text-dim truncate">Матч {a.match_id}</span>}
-                </span>
-                <span className="text-xs font-semibold rounded-md border border-line px-2 py-1">{isDota(a) ? "Dota 2" : "CS 2"}</span>
-                <span className="text-xs text-dim whitespace-nowrap">{timeAgo(a.created_at)}</span>
-              </li>
-            ))}
-          </ul>
-        )}
+        <HistoryList analyses={analyses} />
       </section>
     </div>
   );
